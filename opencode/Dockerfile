@@ -7,7 +7,7 @@ RUN useradd --create-home opencode
 
 # Install OpenCode tools & dependencies
 RUN apt update && \
-apt install --yes curl unzip nodejs npm git neovim ripgrep
+apt install --yes curl unzip nodejs npm git neovim ripgrep xclip
 
 # Install OpenCode AI
 RUN npm i --global opencode-ai@1
