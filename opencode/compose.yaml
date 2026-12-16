@@ -2,13 +2,18 @@ x-opencode-base: &opencode-base
   build:
     context: .
     additional_contexts:
-      devbox: https://github.com/hkfb/homelab_compose.git#2b15d490e23ae106af650bfc877df40d1a32bc3a:devbox
+      devbox: service:devbox-base
   user: node
   entrypoint: ["opencode"]
   volumes:
     - opencode_home:/home/opencode
 
 services:
+  devbox-base:
+    build:
+      context: https://github.com/hkfb/homelab_compose.git#2b15d490e23ae106af650bfc877df40d1a32bc3a:devbox
+    command: ["true"]
+
   opencode-tui:
     <<: *opencode-base
 
