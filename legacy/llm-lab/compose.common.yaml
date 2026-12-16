@@ -1,0 +1,5 @@
+networks:
+  default:
+    name: llm-lab
+    driver: bridge
+

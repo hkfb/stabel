@@ -1,0 +1,12 @@
+whisper
+.idea/
+flowise
+openwebui
+chroma
+qdrant
+broker
+openhands-state
+.env
+openwebui/*
+pgadmin_data/*
+qdrant/*
