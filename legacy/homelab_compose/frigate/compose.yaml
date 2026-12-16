@@ -1,0 +1,26 @@
+services:
+  frigate:
+    build: .
+    restart: unless-stopped
+    privileged: true
+    shm_size: 256mb
+    volumes:
+      - frigate_config:/config
+      - frigate_media:/media/frigate
+      - /etc/localtime:/etc/localtime:ro
+      - type: tmpfs
+        target: /tmp/cache
+        tmpfs:
+          size: 1000000000
+    devices:
+      - /dev/dri:/dev/dri
+    cap_add:
+      - CAP_PERFMON
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.frigate.rule=Host(`frigate`)"
+      - "traefik.http.services.frigate.loadbalancer.server.port=5000"
+
+volumes:
+  frigate_config:
+  frigate_media:
