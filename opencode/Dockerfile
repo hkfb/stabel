@@ -1,27 +1,24 @@
-# Dockerfile for OpenCode AI CLI
-# Copied from https://github.com/OffRakki/docker_opencode
+# syntax=docker/dockerfile:1
+# The devbox context is supplied by Compose at a pinned Git revision.
+# hadolint ignore=DL3006
+FROM devbox
 
-FROM debian:13-slim
+USER root
 
-RUN useradd --create-home opencode
+# hadolint ignore=DL3008
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends xclip \
+ && rm -rf /var/lib/apt/lists/* \
+ && mkdir -p /home/opencode \
+ && chown node:node /home/opencode
 
-# Install OpenCode tools & dependencies
-RUN apt update && \
-apt install --yes curl unzip nodejs npm git neovim ripgrep xclip
+ENV HOME=/home/opencode \
+    CONTAINERS_STORAGE_CONF=/home/node/.config/containers/storage.conf
+USER node
 
-# Install OpenCode AI
-RUN npm i --global opencode-ai@1
+ARG OPENCODE_VERSION=1
+# hadolint ignore=DL3016
+RUN npm install -g "opencode-ai@${OPENCODE_VERSION}"
 
-# Install Playwright and its dependencies
-RUN npm i --global playwright@1 && \
-npx playwright install-deps && \
-npx playwright install chromium
-
-RUN apt clean && apt-get clean
-
-USER opencode
-
-WORKDIR	/home/opencode
-
-ENTRYPOINT opencode
-CMD ["--default-arg"]
+WORKDIR /home/opencode
+ENTRYPOINT ["opencode"]

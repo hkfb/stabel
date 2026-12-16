@@ -1,7 +1,9 @@
 x-opencode-base: &opencode-base
   build:
     context: .
-  user: opencode
+    additional_contexts:
+      devbox: https://github.com/hkfb/homelab_compose.git#2b15d490e23ae106af650bfc877df40d1a32bc3a:devbox
+  user: node
   entrypoint: ["opencode"]
   volumes:
     - opencode_home:/home/opencode
