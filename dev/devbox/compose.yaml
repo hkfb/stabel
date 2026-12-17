@@ -1,0 +1,7 @@
+services:
+  devbox:
+    build: .
+    image: stabel/devbox:latest
+    restart: unless-stopped
+    command: ["sleep", "infinity"]
+    shm_size: 2gb

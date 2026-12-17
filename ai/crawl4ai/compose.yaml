@@ -1,0 +1,35 @@
+x-crawl4ai-base: &crawl4ai-base
+  hostname: ${crawhostname:-crawl4ai}
+  pull_policy: ${pull_policy:-missing}
+  restart: ${restart:-always}
+  shm_size: 2gb
+  ports:
+    - ${CRAW1:-11235}:11235
+    - ${CRAW2:-8000}:8000
+    - ${CRAW3:-9222}:9222
+    - ${CRAW4:-8080}:8080
+  environment:
+    - CRAWL4AI_API_TOKEN=${CRAWL4AI_API_TOKEN:-}
+  deploy:
+    resources:
+      limits:
+        memory: 4G
+      reservations:
+        memory: 1G
+  healthcheck:
+    test: ["CMD", "curl", "-f", "http://localhost:11235/health"]
+    interval: 30s
+    timeout: 10s
+    retries: 3
+    start_period: 40s
+
+services:
+  crawl4ai-amd64:
+    <<: *crawl4ai-base
+    image: unclecode/crawl4ai:all-amd64
+    profiles: ["crawl4ai-amd64"]
+
+  crawl4ai-arm:
+    <<: *crawl4ai-base
+    image: unclecode/crawl4ai:all-arm64
+    profiles: ["crawl4ai-arm64"]

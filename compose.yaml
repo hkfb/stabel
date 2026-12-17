@@ -1,0 +1,26 @@
+name: stabel
+
+include:
+  - compose.common.yaml
+  - platform/traefik/compose.yaml
+  - platform/forgejo/compose.yaml
+  - platform/homepage/compose.yaml
+  - data/postgres/compose.yaml
+  - data/redis/compose.yaml
+  - data/qdrant/compose.yaml
+  - data/kafka/compose.yaml
+  - data/mongodb/compose.yaml
+  - home/home-assistant/compose.yaml
+  - home/voice/compose.yaml
+  - home/esphome/compose.yaml
+  - home/frigate/compose.yaml
+  - home/zigbee2mqtt/compose.yaml
+  - automation/n8n/compose.yaml
+  - automation/evolution-api/compose.yaml
+  - ai/ollama/compose.yaml
+  - ai/open-webui/compose.yaml
+  - ai/whisper/compose.yaml
+  - ai/crawl4ai/compose.yaml
+  - ai/searxng/compose.yaml
+  - dev/devbox/compose.yaml
+  - dev/opencode/compose.yaml

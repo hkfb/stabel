@@ -1,0 +1,29 @@
+services:
+  searxng:
+    image: docker.io/searxng/searxng:latest
+    hostname: ${searxnghostname:-searxng}
+    profiles: ["searxng"]
+    pull_policy: ${pull_policy:-missing}
+    restart: ${restart:-always}
+    ports:
+      - ${psearch:-8181}:8080
+    volumes:
+      - searxng_config:/etc/searxng:rw
+    environment:
+      - SEARXNG_BASE_URL=https://${SEARXNG_HOSTNAME:-localhost}/
+      - UWSGI_WORKERS=${SEARXNG_UWSGI_WORKERS:-4}
+      - UWSGI_THREADS=${SEARXNG_UWSGI_THREADS:-4}
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETGID
+      - SETUID
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "1m"
+        max-file: "1"
+
+volumes:
+  searxng_config:

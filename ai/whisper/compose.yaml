@@ -1,0 +1,48 @@
+x-whisper-base: &whisper-base
+  hostname: ${whostname:-whisper}
+  pull_policy: ${pull_policy:-missing}
+  restart: ${restart:-always}
+  ports:
+    - ${wport:-7860}:${wport:-7860}
+  volumes:
+    - whisper_app:/app/app
+    - whisper_cache:/root/.cache
+  environment:
+    - ASR_MODEL=${ASR_MODEL:-base}
+    - ASR_ENGINE=${ASR_ENGINE:-openai_whisper}
+    - MODEL_IDLE_TIMEOUT=300
+
+x-nvidia-base: &nvidia-base
+  runtime: nvidia
+  deploy:
+    resources:
+      reservations:
+        devices:
+          - driver: nvidia
+            count: all
+            capabilities: [gpu]
+
+services:
+  whisper-nvidia:
+    <<: [*whisper-base, *nvidia-base]
+    image: onerahmet/openai-whisper-asr-webservice:latest-gpu
+    profiles: ["whisper-gpu"]
+    environment:
+      - ASR_DEVICE=cuda
+      - ASR_MODEL=${ASR_MODEL:-base}
+      - ASR_ENGINE=${ASR_ENGINE:-openai_whisper}
+      - MODEL_IDLE_TIMEOUT=300
+
+  whisper-cpu:
+    <<: *whisper-base
+    image: onerahmet/openai-whisper-asr-webservice:latest
+    profiles: ["whisper"]
+    environment:
+      - ASR_DEVICE=cpu
+      - ASR_MODEL=${ASR_MODEL:-base}
+      - ASR_ENGINE=${ASR_ENGINE:-openai_whisper}
+      - MODEL_IDLE_TIMEOUT=300
+
+volumes:
+  whisper_app:
+  whisper_cache:

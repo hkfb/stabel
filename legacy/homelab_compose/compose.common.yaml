@@ -1,4 +1,0 @@
-networks:
-  default:
-    name: homelab
-    driver: bridge

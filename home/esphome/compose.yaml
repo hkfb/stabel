@@ -1,0 +1,14 @@
+services:
+  esphome:
+    image: esphome/esphome:latest
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+    ports:
+      - 6052:6052
+    #devices:
+      #- ${ESPHOME_USB_DEVICE}
+    restart: unless-stopped
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.esphome.rule=Host(`esphome`)"
+      - "traefik.http.services.esphome.loadbalancer.server.port=6052"
