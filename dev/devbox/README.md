@@ -2,9 +2,9 @@
 
 General-purpose Debian 13 (trixie) development container for agentic coding,
 based on Microsoft's `devcontainers/javascript-node:24-trixie`. Includes Node 24,
-Python (`uv`/`ruff`), Rust, `gh`, Docker-in-docker, Podman, Playwright and Debian
-Chromium, plus common CLI tools (`ripgrep`, `fd`, `fzf`, `jq`, `yq`, `nvim`,
-`tmux`, language servers).
+Python (`uv`/`ruff`), Rust, `gh`, OCI CLI, Docker-in-docker, Podman, Playwright
+and Debian Chromium, plus common CLI tools (`ripgrep`, `fd`, `fzf`, `jq`, `yq`,
+`nvim`, `tmux`, language servers).
 
 Not routed through Traefik — it is not a web service.
 

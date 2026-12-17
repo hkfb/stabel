@@ -33,6 +33,7 @@ run_check "zsh" zsh --version
 run_check "git" git --version
 run_check "git-lfs" git lfs version
 run_check "gh" gh --version
+run_check "oci" oci --version
 run_check "node" node --version
 run_check "npm" npm --version
 run_check "pnpm" pnpm --version

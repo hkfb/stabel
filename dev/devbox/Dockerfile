@@ -132,6 +132,7 @@ RUN npm install -g \
 RUN curl -LsSf https://astral.sh/uv/install.sh \
       | env UV_INSTALL_DIR=/usr/local/bin INSTALLER_NO_MODIFY_PATH=1 sh \
  && UV_TOOL_DIR=/opt/uv/tools UV_TOOL_BIN_DIR=/usr/local/bin uv tool install ruff \
+ && UV_TOOL_DIR=/opt/uv/tools UV_TOOL_BIN_DIR=/usr/local/bin uv tool install oci-cli \
  && chown -R node:node /opt/uv
 
 RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \
