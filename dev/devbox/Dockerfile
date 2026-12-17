@@ -43,6 +43,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       moreutils \
       netcat-openbsd \
       neovim \
+      openssh-client \
       pipx \
       pkg-config \
       poppler-utils \
