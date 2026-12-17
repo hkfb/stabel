@@ -22,26 +22,32 @@ ENV HOME=/home/agentbox \
     HERMES_HOME=/home/agentbox/.hermes \
     HERMES_RUNTIME_DIR=/opt/hermes-runtime \
     CONTAINERS_STORAGE_CONF=/home/node/.config/containers/storage.conf \
-    DISABLE_AUTOUPDATER=1
+    DISABLE_AUTOUPDATER=1 \
+    AGENT_VOICE_MODEL_DIR=/opt/agent-voice-models \
+    HYPERFRAMES_BROWSER_PATH=/usr/bin/chromium \
+    HYPERFRAMES_NO_UPDATE_CHECK=1 \
+    HYPERFRAMES_NO_TELEMETRY=1
 
 USER root
 
 # hadolint ignore=DL3008
 RUN apt-get update \
- && apt-get install -y --no-install-recommends libatomic1 xclip \
+ && apt-get install -y --no-install-recommends libatomic1 xclip ffmpeg \
  && rm -rf /var/lib/apt/lists/* \
- && install -d -o node -g node /opt/hermes /opt/hermes-runtime
+ && install -d -o node -g node /opt/hermes /opt/hermes-runtime /opt/agent-voice-models
 
 USER node
 
 ARG OPENCODE_VERSION=1
 ARG CLAUDE_CODE_VERSION=2
 ARG AGRO_VERSION=0
+ARG HYPERFRAMES_VERSION=0
 # hadolint ignore=DL3016
 RUN npm install -g \
       "opencode-ai@${OPENCODE_VERSION}" \
       "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}" \
-      "@mifune/agro@${AGRO_VERSION}"
+      "@mifune/agro@${AGRO_VERSION}" \
+      "hyperframes@${HYPERFRAMES_VERSION}"
 
 ARG HERMES_VERSION=1.0.6
 RUN curl -fsSL https://hermes-agent.nousresearch.com/install.sh -o /tmp/hermes-install.sh \
@@ -57,6 +63,14 @@ RUN curl -fsSL https://hermes-agent.nousresearch.com/install.sh -o /tmp/hermes-i
         --dir /opt/hermes \
         --hermes-home /home/agentbox/.hermes \
  && rm -f /tmp/hermes-install.sh
+
+ARG AGENT_VOICE_VERSION=0.10.0
+RUN UV_TOOL_DIR=/opt/uv/tools \
+      UV_TOOL_BIN_DIR=/home/node/.local/bin \
+      UV_CACHE_DIR=/tmp/uv-cache \
+      uv tool install --python python3 "agent-voice==${AGENT_VOICE_VERSION}" \
+ && agent-voice setup --model-id kokoro --variant int8 \
+ && rm -rf /tmp/uv-cache
 
 COPY --chmod=0755 scripts/smoke.sh /usr/local/bin/smoke
 

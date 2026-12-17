@@ -1,9 +1,10 @@
 # agentbox
 
 Multi-harness agent image built on the local `stabel/devbox:latest` image.
-Includes OpenCode, Claude Code, Hermes Agent, and the AGRO CLI. HAM (Harness
-Asset Manager) runs as a separate Traefik-routed service from its own image
-target and shares the agent home volume.
+Includes OpenCode, Claude Code, Hermes Agent, the AGRO CLI, HyperFrames, and
+local Kokoro TTS through `agent-voice`, with FFmpeg for media processing. HAM
+(Harness Asset Manager) runs as a separate Traefik-routed service from its own
+image target and shares the agent home volume.
 
 Build `devbox` first, because `agentbox` uses `stabel/devbox:latest` as a
 named `docker-image://` build context:
@@ -30,6 +31,8 @@ Build arguments and defaults:
 | `OPENCODE_VERSION` | `1` | npm major version |
 | `CLAUDE_CODE_VERSION` | `2` | npm major version |
 | `AGRO_VERSION` | `0` | npm major version; AGRO is pre-1.0 |
+| `HYPERFRAMES_VERSION` | `0` | npm major version; HyperFrames is pre-1.0 |
+| `AGENT_VOICE_VERSION` | `0.10.0` | PyPI version; installs Kokoro TTS with the int8 model |
 | `HERMES_VERSION` | `1.0.6` | Hermes release tag; installed non-interactively without bundled browser/computer-use |
 | `HAM_VERSION` | `0.7.3` | HAM release version; installer requires full `X.Y.Z` |
 
@@ -60,6 +63,27 @@ runtime toolchain installed under `/opt/hermes-runtime`. Its browser and
 computer-use tooling are skipped because devbox already provides Chromium and
 Playwright.
 
+## Media and TTS
+
+`ffmpeg` and `ffprobe` are installed for video, audio, and image processing.
+
+Kokoro TTS is provided by the `agent-voice` CLI. The int8 Kokoro-82M model and
+voices are baked into `/opt/agent-voice-models` and selected with
+`AGENT_VOICE_MODEL_DIR`. Recordings and configuration default to the writable
+home volume under `/home/agentbox/.local/share/agent-voice`:
+
+```bash
+docker compose exec agentbox agent-voice speak "Build finished." -f mp3 -o /workspace/build-finished.mp3
+docker compose exec agentbox agent-voice doctor
+```
+
+HyperFrames renders HTML compositions with the Node 24, Chromium, and FFmpeg
+already present in the image. `HYPERFRAMES_BROWSER_PATH` points at
+`/usr/bin/chromium`; no separate headless shell is baked. Update checks and
+telemetry are disabled with `HYPERFRAMES_NO_UPDATE_CHECK` and
+`HYPERFRAMES_NO_TELEMETRY`. Use `docker compose exec agentbox hyperframes
+--help` for available commands.
+
 ## Authentication
 
 Do not bake credentials into the image. Pass provider credentials through the
@@ -73,7 +97,7 @@ enables Docker-in-Docker for `agentbox` with `start-dind` and privileged mode,
 matching `devbox`. Mounting the host `/var/run/docker.sock` is an alternative,
 but grants the container control of the host Docker daemon.
 
-Verify the installed agent CLIs:
+Verify the installed agent CLIs and media tools:
 
 ```bash
 docker compose run --rm agentbox smoke

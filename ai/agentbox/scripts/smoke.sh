@@ -26,6 +26,13 @@ run_check "claude" claude --version
 run_check "hermes" hermes --version
 run_check "agro" agro --version
 
+echo "== media and TTS =="
+run_check "ffmpeg" ffmpeg -version
+run_check "ffprobe" ffprobe -version
+run_check "agent-voice" agent-voice --version
+run_check "agent-voice readiness" agent-voice doctor --json
+run_check "hyperframes" hyperframes --help
+
 echo
 echo "passed: ${pass}  failed: ${fail}"
 if ((fail > 0)); then
