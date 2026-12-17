@@ -92,6 +92,7 @@ root:
 ~/.cache/lintbin/hadolint dev/devbox/Dockerfile dev/opencode/Dockerfile ai/agentbox/Dockerfile
 ~/.cache/lintbin/shellcheck -s bash dev/devbox/env.sh dev/devbox/devbox.sh
 ~/.cache/lintbin/shellcheck ai/agentbox/scripts/smoke.sh
+~/.cache/lintbin/shellcheck -s bash ai/agentbox/env.sh ai/agentbox/agentbox.sh ai/agentbox/opencode.sh ai/agentbox/ham.sh
 git diff --check
 ```
 

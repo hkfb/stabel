@@ -24,6 +24,33 @@ docker compose exec agentbox hermes --tui
 docker compose exec agentbox bash
 ```
 
+## Local launchers
+
+Source `ai/agentbox/env.sh` in Bash or Zsh to make the `opencode`, `ham`, and
+`agentbox` functions available. From a project directory, for example:
+
+```bash
+source /path/to/stabel/ai/agentbox/env.sh
+opencode
+ham --help
+agentbox
+agentbox git status
+```
+
+Each command starts a one-off container and mounts the current directory at
+`/workspace`, which is also its working directory. Set `AGENTBOX_WORKSPACE` to
+use a different absolute host path. The HAM command runs in the `ham` image;
+both images share `agentbox_home` and see the project at the same path.
+
+The executable scripts provide the same commands without sourcing `env.sh`:
+
+```bash
+AGENTBOX_WORKSPACE=/path/to/project /path/to/stabel/ai/agentbox/opencode.sh
+/path/to/stabel/ai/agentbox/ham.sh --help
+/path/to/stabel/ai/agentbox/agentbox.sh
+/path/to/stabel/ai/agentbox/agentbox.sh git status
+```
+
 Build arguments and defaults:
 
 | Argument | Default | Notes |
