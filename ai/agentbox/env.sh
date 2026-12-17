@@ -13,7 +13,7 @@ _agentbox_run() {
   shift
   (
     cd "$_AGENTBOX_ROOT" || exit 1
-    docker compose run --rm --no-deps -v "$workspace:/workspace" -w /workspace "$service" "$@"
+    docker compose run --rm --no-deps -v "$workspace:/home/agentbox/workspace" -w /home/agentbox/workspace "$service" "$@"
   )
 }
 
