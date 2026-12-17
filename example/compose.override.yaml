@@ -43,16 +43,28 @@ services:
 
   opencode-server:
     volumes:
-      - /home/user/opencode_workspace:/workspace:rw
+      - /home/user/agent_workspace:/workspace:rw
       - /home/user/.config/opencode/opencode.json:/home/opencode/.config/opencode/opencode.json:rw
 
   devbox:
     volumes:
-      - /home/user/opencode_workspace:/workspace
+      - /home/user/agent_workspace:/workspace
     privileged: true
     command: ["start-dind", "sleep", "infinity"]
     environment:
       - GH_TOKEN=${GH_TOKEN:-}
+
+  agentbox:
+    volumes:
+      - /home/user/agent_workspace:/workspace:rw
+    privileged: true
+    command: ["start-dind", "sleep", "infinity"]
+
+  ham:
+    volumes:
+      - /home/user/agent_workspace:/workspace:rw
+    labels:
+      - "traefik.http.routers.ham.rule=Host(`ham.example.com`)"
 
   frigate:
     volumes:

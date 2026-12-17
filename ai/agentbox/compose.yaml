@@ -1,0 +1,37 @@
+x-agentbox-runtime: &agentbox-runtime
+  user: node
+  restart: unless-stopped
+  environment:
+    HOME: /home/agentbox
+    HERMES_HOME: /home/agentbox/.hermes
+  volumes:
+    - agentbox_home:/home/agentbox
+
+services:
+  agentbox:
+    <<: *agentbox-runtime
+    build:
+      context: .
+      target: agentbox
+      additional_contexts:
+        devbox: docker-image://stabel/devbox:latest
+    image: stabel/agentbox:latest
+    command: ["sleep", "infinity"]
+    shm_size: 2gb
+
+  ham:
+    <<: *agentbox-runtime
+    build:
+      context: .
+      target: ham
+      additional_contexts:
+        devbox: docker-image://stabel/devbox:latest
+    image: stabel/agentbox-ham:latest
+    command: ["ham", "serve", "--no-open-browser", "--host", "0.0.0.0", "--port", "8000"]
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.ham.rule: "Host(`ham`)"
+      traefik.http.services.ham.loadbalancer.server.port: "8000"
+
+volumes:
+  agentbox_home:

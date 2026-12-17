@@ -11,7 +11,7 @@ platform/    Traefik, Forgejo, Homepage
 data/        PostgreSQL, Redis, Qdrant, Kafka, MongoDB
 home/        Home Assistant, Wyoming voice services, ESPHome, Frigate, Zigbee2MQTT
 automation/  n8n, Evolution API
-ai/          Ollama, Open WebUI, Whisper, Crawl4AI, SearXNG
+ai/          Ollama, Open WebUI, Whisper, Crawl4AI, SearXNG, agentbox
 dev/         devbox and OpenCode
 ```
 
@@ -39,7 +39,7 @@ docker compose run --rm opencode-tui
 
 The default stack includes Traefik, Forgejo, Homepage, PostgreSQL, Redis, Home
 Assistant, Wyoming Whisper/OpenWakeWord, ESPHome, Frigate, Zigbee2MQTT, n8n,
-Ollama, Open WebUI, devbox, OpenCode Server, and OpenCode TUI.
+Ollama, Open WebUI, agentbox, HAM, devbox, OpenCode Server, and OpenCode TUI.
 
 Optional profiles: `qdrant`, `kafka`, `mongodb`, `evolution`, `whisper`,
 `whisper-gpu`, `crawl4ai-amd64`, `crawl4ai-arm64`, `searxng`, and `n8n-uv`.
@@ -51,7 +51,10 @@ builds use the local devbox Compose service as a named build context, replacing
 the former remote Git-pinned base. This requires Docker Compose 2.34 or newer
 with BuildKit.
 
-See `dev/devbox/README.md` and `dev/opencode/README.md` for usage details.
+The agentbox image and HAM service live under `ai/agentbox`.
+
+See `dev/devbox/README.md`, `dev/opencode/README.md`, and
+`ai/agentbox/README.md` for usage details.
 
 ## Volumes and migration
 

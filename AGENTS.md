@@ -13,7 +13,7 @@ stabel/
 ├── data/                     # Databases and queues
 ├── home/                     # Home automation and media services
 ├── automation/               # Workflow and messaging services
-├── ai/                       # Local AI services
+├── ai/                       # Local AI and agent services
 ├── dev/                      # Development environments
 ├── example/                  # Environment and override templates
 └── docs/upstream/            # Imported upstream documentation
@@ -62,10 +62,14 @@ to the repository root as `compose.override.yaml` and customize it.
 - OpenCode builds use the local `service:devbox` build context. This requires
   Docker Compose 2.34 or newer with BuildKit; do not restore remote Git pins or
   a `devbox-base` service.
+- The agentbox image is `stabel/agentbox:latest`, built from `ai/agentbox`
+  with `stabel/devbox:latest` as a `docker-image://` build context; build
+  `devbox` first. Its `ham` service uses the `stabel/agentbox-ham:latest` image
+  target and shares the `agentbox_home` volume for harness configuration.
 - Default stack: `traefik`, `forgejo`, `homepage`, `postgres`, `redis`,
   `homeassistant`, `wyoming-whisper`, `wyoming-openwakeword`, `esphome`,
-  `frigate`, `zigbee2mqtt`, `n8n`, `ollama`, `openwebui`, `devbox`,
-  `opencode-server`, `opencode-tui`.
+  `frigate`, `zigbee2mqtt`, `n8n`, `ollama`, `openwebui`, `agentbox`, `ham`,
+  `devbox`, `opencode-server`, `opencode-tui`.
 - Optional profiles: `qdrant`, `kafka`, `mongodb`, `evolution`, `whisper`,
   `whisper-gpu`, `crawl4ai-amd64`, `crawl4ai-arm64`, `searxng`, and
   `n8n-uv`.
@@ -85,8 +89,9 @@ root:
 ```shell
 ~/.cache/lintbin/docker-compose-new -f compose.yaml config --quiet
 ~/.cache/lintbin/docker-compose-new -f compose.yaml --profile '*' config --quiet
-~/.cache/lintbin/hadolint dev/devbox/Dockerfile dev/opencode/Dockerfile
-~/.cache/lintbin/shellcheck dev/devbox/env.sh dev/devbox/devbox.sh
+~/.cache/lintbin/hadolint dev/devbox/Dockerfile dev/opencode/Dockerfile ai/agentbox/Dockerfile
+~/.cache/lintbin/shellcheck -s bash dev/devbox/env.sh dev/devbox/devbox.sh
+~/.cache/lintbin/shellcheck ai/agentbox/scripts/smoke.sh
 git diff --check
 ```
 

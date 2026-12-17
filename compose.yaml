@@ -22,5 +22,6 @@ include:
   - ai/whisper/compose.yaml
   - ai/crawl4ai/compose.yaml
   - ai/searxng/compose.yaml
+  - ai/agentbox/compose.yaml
   - dev/devbox/compose.yaml
   - dev/opencode/compose.yaml
