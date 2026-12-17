@@ -34,7 +34,7 @@ USER root
 RUN apt-get update \
  && apt-get install -y --no-install-recommends libatomic1 xclip ffmpeg \
  && rm -rf /var/lib/apt/lists/* \
- && install -d -o node -g node /opt/hermes /opt/hermes-runtime /opt/agent-voice-models
+ && install -d -o node -g node /opt/agentbox /opt/hermes-runtime /opt/agent-voice-models
 
 USER node
 
@@ -60,7 +60,7 @@ RUN curl -fsSL https://hermes-agent.nousresearch.com/install.sh -o /tmp/hermes-i
         --skip-computer-use \
         --no-gateway-service \
         --branch "v${HERMES_VERSION}" \
-        --dir /opt/hermes \
+        --dir /opt/agentbox/hermes \
         --hermes-home /home/agentbox/.hermes \
  && rm -f /tmp/hermes-install.sh
 
