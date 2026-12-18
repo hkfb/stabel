@@ -111,6 +111,28 @@ telemetry are disabled with `HYPERFRAMES_NO_UPDATE_CHECK` and
 `HYPERFRAMES_NO_TELEMETRY`. Use `docker compose exec agentbox hyperframes
 --help` for available commands.
 
+## Intel/AMD 3D acceleration
+
+The image includes Mesa OpenGL and EGL drivers. To use the host GPU, enable the
+optional `devices` and `group_add` entries in the agentbox section of your root
+`compose.override.yaml` (see `example/compose.override.yaml`). Select the host's
+render node, which may not be `renderD128`, and replace the example group with
+its numeric GID:
+
+```bash
+ls -l /dev/dri/renderD*
+stat -c '%g' /dev/dri/renderD128
+docker compose build agentbox
+docker compose up -d agentbox
+docker compose exec -e EGL_PLATFORM=surfaceless agentbox eglinfo -B
+```
+
+The host needs a working Intel or AMD graphics driver. Check the EGL renderer
+in the output: `llvmpipe` indicates software rendering, not GPU acceleration.
+Device access enables GPU rendering but individual applications, including
+headless Chromium, may need their own GPU settings. The device mapping is
+optional and does not affect hosts without a GPU.
+
 ## Authentication
 
 Do not bake credentials into the image. Pass provider credentials through the

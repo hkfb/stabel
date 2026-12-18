@@ -57,6 +57,12 @@ services:
   agentbox:
     volumes:
       - /home/user/agent_workspace:/workspace:rw
+    # Optional Intel/AMD 3D acceleration: select the host render node and
+    # set the group to its numeric GID (stat -c '%g' /dev/dri/renderD128).
+    # devices:
+    #   - /dev/dri/renderD128:/dev/dri/renderD128
+    # group_add:
+    #   - "109"
     privileged: true
     command: ["start-dind", "sleep", "infinity"]
 
