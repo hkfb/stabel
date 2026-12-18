@@ -129,9 +129,18 @@ docker compose exec -e EGL_PLATFORM=surfaceless agentbox eglinfo -B
 
 The host needs a working Intel or AMD graphics driver. Check the EGL renderer
 in the output: `llvmpipe` indicates software rendering, not GPU acceleration.
-Device access enables GPU rendering but individual applications, including
-headless Chromium, may need their own GPU settings. The device mapping is
-optional and does not affect hosts without a GPU.
+Device access enables GPU rendering but individual applications may need their
+own GPU settings. For example, headless Chromium can be launched with these
+arguments to use Mesa's Vulkan backend:
+
+```text
+--enable-gpu --use-angle=vulkan --enable-features=Vulkan --ignore-gpu-blocklist
+```
+
+Pass the arguments through your application's Chromium launch options. Verify
+the actual WebGL renderer for your GPU and workload; these flags bypass
+Chromium's GPU blocklist. The device mapping is optional and does not affect
+hosts without a GPU.
 
 ## Authentication
 

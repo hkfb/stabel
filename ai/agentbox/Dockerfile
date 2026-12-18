@@ -33,7 +33,7 @@ USER root
 # hadolint ignore=DL3008
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
-      ffmpeg libatomic1 libegl-mesa0 libgl1-mesa-dri mesa-utils xclip \
+      ffmpeg libatomic1 libegl-mesa0 libgl1-mesa-dri mesa-utils mesa-vulkan-drivers xclip \
  && rm -rf /var/lib/apt/lists/* \
  && install -d -o node -g node /opt/agentbox /opt/hermes-runtime /opt/agent-voice-models
 
