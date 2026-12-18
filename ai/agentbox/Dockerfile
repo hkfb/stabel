@@ -38,13 +38,13 @@ RUN apt-get update \
 
 USER node
 
-ARG OPENCODE_VERSION=1
+ARG OPENCODE_VERSION=2
 ARG CLAUDE_CODE_VERSION=2
 ARG AGRO_VERSION=0
 ARG HYPERFRAMES_VERSION=0
 # hadolint ignore=DL3016
 RUN npm install -g \
-      "opencode-ai@${OPENCODE_VERSION}" \
+      "@opencode/cli@${OPENCODE_VERSION}" \
       "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}" \
       "@mifune/agro@${AGRO_VERSION}" \
       "hyperframes@${HYPERFRAMES_VERSION}"

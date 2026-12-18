@@ -22,6 +22,7 @@ run_check() {
 
 echo "== agent CLIs =="
 run_check "opencode" opencode --version
+run_check "opencode v2" bash -c 'opencode --version | grep -qE "^(opencode )?2\."'
 run_check "claude" claude --version
 run_check "hermes" hermes --version
 run_check "agro" agro --version
