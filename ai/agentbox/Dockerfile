@@ -33,9 +33,18 @@ USER root
 # hadolint ignore=DL3008
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
-      ffmpeg libatomic1 libegl-mesa0 libgl1-mesa-dri mesa-utils mesa-vulkan-drivers xclip \
+      blender ffmpeg libatomic1 libegl-mesa0 libgl1-mesa-dri mesa-utils mesa-vulkan-drivers xclip \
  && rm -rf /var/lib/apt/lists/* \
  && install -d -o node -g node /opt/agentbox /opt/hermes-runtime /opt/agent-voice-models
+
+# Fetch only the pinned source; do not run its installer or checkout filters.
+RUN git init /opt/img2threejs \
+ && git -C /opt/img2threejs remote add origin https://github.com/img2threejs/img2threejs.git \
+ && git -C /opt/img2threejs fetch --depth 1 origin 6717911d843785cbd9c7f5dadc2f1730c4fc4830 \
+ && git -C /opt/img2threejs -c core.hooksPath=/dev/null \
+      -c filter.lfs.smudge= -c filter.lfs.process= -c filter.lfs.required=false \
+      checkout --detach 6717911d843785cbd9c7f5dadc2f1730c4fc4830 \
+ && git config --system --add safe.directory /opt/img2threejs
 
 USER node
 

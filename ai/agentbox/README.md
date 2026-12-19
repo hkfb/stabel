@@ -94,6 +94,12 @@ Playwright.
 
 `ffmpeg` and `ffprobe` are installed for video, audio, and image processing.
 
+Blender and a pinned [img2threejs](https://github.com/img2threejs/img2threejs)
+source checkout are available in the agentbox image. See
+`/opt/img2threejs/SKILL.md` for its workflow and prerequisites; the checkout is
+not an installed skill. Do not send reference images or renders to external
+services without authorization.
+
 Kokoro TTS is provided by the `agent-voice` CLI. The int8 Kokoro-82M model and
 voices are baked into `/opt/agent-voice-models` and selected with
 `AGENT_VOICE_MODEL_DIR`. Recordings and configuration default to the writable
