@@ -76,6 +76,7 @@ services:
       - /dev/apex_0:/dev/apex_0
     labels:
       - "traefik.http.routers.frigate.rule=Host(`frigate.example.com`)"
+      - "homepage.href=https://frigate.example.com"
 
   homepage:
     environment:

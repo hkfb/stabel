@@ -20,6 +20,11 @@ services:
       - "traefik.enable=true"
       - "traefik.http.routers.frigate.rule=Host(`frigate`)"
       - "traefik.http.services.frigate.loadbalancer.server.port=5000"
+      - "homepage.group=Home"
+      - "homepage.name=Frigate"
+      - "homepage.icon=frigate.png"
+      - "homepage.href=http://frigate"
+      - "homepage.description=Camera monitoring"
 
 volumes:
   frigate_config:
