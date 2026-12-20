@@ -99,6 +99,14 @@ services:
       - "traefik.http.routers.esphome.rule=Host(`esphome.example.com`)"
 
   openwebui:
+    # Open WebUI defaults WEBUI_SESSION_COOKIE_SECURE and
+    # WEBUI_AUTH_COOKIE_SECURE to true. Browsers reject Secure cookies sent over
+    # plain HTTP, which causes "Session expired" login loops. Disable both only
+    # when serving over HTTP; remove these after configuring TLS at Traefik.
+    # Session cookies are unencrypted over HTTP, so use this on trusted networks.
+    environment:
+      - WEBUI_SESSION_COOKIE_SECURE=false
+      - WEBUI_AUTH_COOKIE_SECURE=false
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.openwebui.rule=Host(`openwebui.example.com`)"

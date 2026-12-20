@@ -35,9 +35,7 @@ services:
         - ENABLE_TAGS_GENERATION=true
         - ENABLE_FORWARD_USER_INFO_HEADERS=false
         - WEBUI_SESSION_COOKIE_SAME_SITE=strict
-        - WEBUI_SESSION_COOKIE_SECURE=true
         - WEBUI_AUTH_COOKIE_SAME_SITE=strict
-        - WEBUI_AUTH_COOKIE_SECURE=true
         - WEBUI_AUTH=true
         - OFFLINE_MODE=false
         - RESET_CONFIG_ON_START=false
