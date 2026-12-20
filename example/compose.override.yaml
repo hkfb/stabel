@@ -101,6 +101,6 @@ services:
   openwebui:
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.open-webui.rule=Host(`open-webui.example.com`)"
-      - "traefik.http.services.open-webui.loadbalancer.server.port=8080"
-      - "homepage.href=https://open-webui.example.com"
+      - "traefik.http.routers.openwebui.rule=Host(`openwebui.example.com`)"
+      - "traefik.http.services.openwebui.loadbalancer.server.port=8080"
+      - "homepage.href=https://openwebui.example.com"
