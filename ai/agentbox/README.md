@@ -26,21 +26,31 @@ docker compose exec agentbox bash
 
 ## Local launchers
 
-Source `ai/agentbox/env.sh` in Bash or Zsh to make the `opencode`, `ham`, and
-`agentbox` functions available. From a project directory, for example:
+Source `ai/agentbox/env.sh` in Bash or Zsh to make the launcher functions
+available. From a project directory, for example:
 
 ```bash
 source /path/to/stabel/ai/agentbox/env.sh
 opencode
+opencode-run --version
 ham --help
 agentbox
 agentbox git status
+agentbox-run git status
 ```
 
-Each command starts a one-off container and mounts the current directory at
-`/workspace`, which is also its working directory. Set `AGENTBOX_WORKSPACE` to
-use a different absolute host path. The HAM command runs in the `ham` image;
-both images share `agentbox_home` and see the project at the same path.
+`agentbox` and `opencode` execute in `/home/agentbox/workspace` in the running `agentbox`
+service. Start it first and bind-mount your project directory at that path
+in `compose.override.yaml` (see the example). These commands do not select a
+workspace from the current host directory or `AGENTBOX_WORKSPACE`. Changing a
+service's mounts requires recreating that service.
+
+`agentbox-run` and `opencode-run` instead start a temporary privileged container,
+mount that directory at `/home/agentbox/workspace`, and start Docker-in-Docker before running
+the command. Starting Docker may fail if the host disallows privileged
+containers. Privileged containers have extensive host access; use these commands
+only with trusted workloads. `ham` continues to run a one-off HAM container.
+All share the `agentbox_home` volume.
 
 The executable scripts provide the same commands without sourcing `env.sh`:
 
@@ -49,13 +59,15 @@ AGENTBOX_WORKSPACE=/path/to/project /path/to/stabel/ai/agentbox/opencode.sh
 /path/to/stabel/ai/agentbox/ham.sh --help
 /path/to/stabel/ai/agentbox/agentbox.sh
 /path/to/stabel/ai/agentbox/agentbox.sh git status
+bash /path/to/stabel/ai/agentbox/opencode-run.sh
+bash /path/to/stabel/ai/agentbox/agentbox-run.sh git status
 ```
 
 Build arguments and defaults:
 
 | Argument | Default | Notes |
 | --- | --- | --- |
-| `OPENCODE_VERSION` | `1` | npm major version |
+| `OPENCODE_VERSION` | `2` | npm major version |
 | `CLAUDE_CODE_VERSION` | `2` | npm major version |
 | `AGRO_VERSION` | `0` | npm major version; AGRO is pre-1.0 |
 | `HYPERFRAMES_VERSION` | `0` | npm major version; HyperFrames is pre-1.0 |
@@ -106,7 +118,7 @@ voices are baked into `/opt/agent-voice-models` and selected with
 home volume under `/home/agentbox/.local/share/agent-voice`:
 
 ```bash
-docker compose exec agentbox agent-voice speak "Build finished." -f mp3 -o /workspace/build-finished.mp3
+docker compose exec agentbox agent-voice speak "Build finished." -f mp3 -o /home/agentbox/workspace/build-finished.mp3
 docker compose exec agentbox agent-voice doctor
 ```
 
@@ -158,7 +170,9 @@ example `ANTHROPIC_API_KEY` or `CLAUDE_CODE_OAUTH_TOKEN` for Claude Code.
 
 AGRO needs access to a Docker daemon to create sandboxes. The example override
 enables Docker-in-Docker for `agentbox` with `start-dind` and privileged mode,
-matching `devbox`. Mounting the host `/var/run/docker.sock` is an alternative,
+matching `devbox`. The `*-run` commands always start their own Docker-in-Docker
+daemon. Mounting the host `/var/run/docker.sock` is an alternative for the
+service,
 but grants the container control of the host Docker daemon.
 
 Verify the installed agent CLIs and media tools:

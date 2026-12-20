@@ -6,6 +6,8 @@ services:
       HOMEPAGE_ALLOWED_HOSTS: homepage
     volumes:
       - homepage_config:/app/config
+      - ./docker.yaml:/app/config/docker.yaml:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
       - /etc/localtime:/etc/localtime:ro
     labels:
       traefik.enable: "true"

@@ -58,8 +58,15 @@ services:
         - REDIS_URL=${UREDIS:-redis://redis:6379/1}
         - ENABLE_SEARCH_QUERY_GENERATION=true
 
-      ports:
-        - ${PORT:-8383}:8080
+      labels:
+        traefik.enable: "true"
+        traefik.http.routers.open-webui.rule: "Host(`open-webui`)"
+        traefik.http.services.open-webui.loadbalancer.server.port: "8080"
+        homepage.group: "AI"
+        homepage.name: "Open WebUI"
+        homepage.icon: "open-webui.png"
+        homepage.href: "http://open-webui"
+        homepage.description: "AI chat"
 
       extra_hosts:
         - host.docker.internal:host-gateway

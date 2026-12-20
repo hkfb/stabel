@@ -1,0 +1,7 @@
+# Applied last by agentbox-run and opencode-run to enable Docker-in-Docker in
+# their temporary agentbox containers. Privileged mode gives the container
+# extensive host access; use it only for trusted workloads. This file is not
+# included in the default stack.
+services:
+  agentbox:
+    privileged: true

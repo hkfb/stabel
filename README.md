@@ -12,7 +12,7 @@ data/        PostgreSQL, Redis, Qdrant, Kafka, MongoDB
 home/        Home Assistant, Wyoming voice services, ESPHome, Frigate, Zigbee2MQTT
 automation/  n8n, Evolution API
 ai/          Ollama, Open WebUI, Whisper, Crawl4AI, SearXNG, agentbox
-dev/         devbox and OpenCode
+dev/         devbox
 ```
 
 The root `compose.yaml` only includes service files; each service keeps its own
@@ -32,36 +32,32 @@ Start optional services with profiles, for example:
 ```shell
 docker compose --profile qdrant --profile searxng up -d
 docker compose --profile whisper-gpu up -d
-docker compose run --rm opencode-tui
 ```
 
 ## Default stack and profiles
 
 The default stack includes Traefik, Forgejo, Homepage, PostgreSQL, Redis, Home
 Assistant, Wyoming Whisper/OpenWakeWord, ESPHome, Frigate, Zigbee2MQTT, n8n,
-Ollama, Open WebUI, agentbox, HAM, devbox, OpenCode Server, and OpenCode TUI.
+Ollama, Open WebUI, agentbox, HAM, and devbox.
+
+Homepage discovers Open WebUI using Docker labels; configure DNS for its Traefik
+hostname and update the example override's link for your domain. Open WebUI uses
+secure authentication cookies and therefore requires HTTPS for login. Configure
+TLS at your ingress before exposing it. Homepage has access to the Docker socket;
+a read-only socket mount does not restrict Docker API privileges, so only run
+trusted Homepage images and users.
 
 Optional profiles: `qdrant`, `kafka`, `mongodb`, `evolution`, `whisper`,
 `whisper-gpu`, `crawl4ai-amd64`, `crawl4ai-arm64`, `searxng`, and `n8n-uv`.
 
 ## Development images
 
-The devbox image is `stabel/devbox:latest`, built from `dev/devbox`. OpenCode
-builds use the local devbox Compose service as a named build context, replacing
-the former remote Git-pinned base. This requires Docker Compose 2.34 or newer
-with BuildKit.
+The devbox image is `stabel/devbox:latest`, built from `dev/devbox`. Build it
+before agentbox, which includes OpenCode.
 
 The agentbox image and HAM service live under `ai/agentbox`.
 
-See `dev/devbox/README.md`, `dev/opencode/README.md`, and
-`ai/agentbox/README.md` for usage details.
-
-## Volumes and migration
-
-This stack starts with a fresh set of default Compose volumes named `stabel_*`.
-It does not reference the former `homelab_compose` or `llm-lab` volumes. Old
-volumes are left untouched as a backup; copy any data you need into the new
-stack deliberately.
+See `dev/devbox/README.md` and `ai/agentbox/README.md` for usage details.
 
 The `proxy` service and `agent-devbox` are intentionally not included. Traefik
 is the ingress service.

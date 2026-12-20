@@ -12,7 +12,8 @@ RUN install -d -o node -g node \
       /home/agentbox/.hermes \
       /home/agentbox/.agro \
       /home/agentbox/.local \
-      /home/agentbox/.local/share
+      /home/agentbox/.local/share \
+      /home/agentbox/workspace
 
 USER node
 
@@ -84,7 +85,7 @@ RUN UV_TOOL_DIR=/opt/uv/tools \
 
 COPY --chmod=0755 scripts/smoke.sh /usr/local/bin/smoke
 
-WORKDIR /workspace
+WORKDIR /home/agentbox/workspace
 CMD ["sleep", "infinity"]
 
 FROM base AS ham

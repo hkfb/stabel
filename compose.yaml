@@ -24,4 +24,3 @@ include:
   - ai/searxng/compose.yaml
   - ai/agentbox/compose.yaml
   - dev/devbox/compose.yaml
-  - dev/opencode/compose.yaml

@@ -41,11 +41,6 @@ services:
       - "traefik.http.routers.n8n-uv.rule=Host(`n8n.example.com`)"
       - "traefik.http.services.n8n-uv.loadbalancer.server.port=5678"
 
-  opencode-server:
-    volumes:
-      - /home/user/agent_workspace:/workspace:rw
-      - /home/user/.config/opencode/opencode.json:/home/opencode/.config/opencode/opencode.json:rw
-
   devbox:
     volumes:
       - /home/user/agent_workspace:/workspace
@@ -56,7 +51,7 @@ services:
 
   agentbox:
     volumes:
-      - /home/user/agent_workspace:/workspace:rw
+      - /home/user/agent_workspace:/home/agentbox/workspace:rw
     # Optional Intel/AMD 3D acceleration: select the host render node and
     # set the group to its numeric GID (stat -c '%g' /dev/dri/renderD128).
     # devices:
@@ -68,7 +63,7 @@ services:
 
   ham:
     volumes:
-      - /home/user/agent_workspace:/workspace:rw
+      - /home/user/agent_workspace:/home/agentbox/workspace:rw
     labels:
       - "traefik.http.routers.ham.rule=Host(`ham.example.com`)"
 
@@ -82,8 +77,6 @@ services:
       - "traefik.http.routers.frigate.rule=Host(`frigate.example.com`)"
 
   homepage:
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock:ro
     environment:
       HOMEPAGE_ALLOWED_HOSTS: homepage.example.com
     labels:
@@ -108,3 +101,4 @@ services:
       - "traefik.enable=true"
       - "traefik.http.routers.open-webui.rule=Host(`open-webui.example.com`)"
       - "traefik.http.services.open-webui.loadbalancer.server.port=8080"
+      - "homepage.href=https://open-webui.example.com"

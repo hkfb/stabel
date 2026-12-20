@@ -1,0 +1,5 @@
+# Let Homepage discover services, including Open WebUI, from Docker labels.
+# The socket is mounted by the Homepage service; access to it grants extensive
+# control over the Docker host even when the socket mount is read-only.
+stabel:
+  socket: /var/run/docker.sock

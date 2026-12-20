@@ -59,9 +59,6 @@ to the repository root as `compose.override.yaml` and customize it.
 ## Development Images and Profiles
 
 - The devbox image is `stabel/devbox:latest`, built from `dev/devbox`.
-- OpenCode builds use the local `service:devbox` build context. This requires
-  Docker Compose 2.34 or newer with BuildKit; do not restore remote Git pins or
-  a `devbox-base` service.
 - The agentbox image is `stabel/agentbox:latest`, built from `ai/agentbox`
   with `stabel/devbox:latest` as a `docker-image://` build context; build
   `devbox` first. Its `ham` service uses the `stabel/agentbox-ham:latest` image
@@ -69,7 +66,7 @@ to the repository root as `compose.override.yaml` and customize it.
 - Default stack: `traefik`, `forgejo`, `homepage`, `postgres`, `redis`,
   `homeassistant`, `wyoming-whisper`, `wyoming-openwakeword`, `esphome`,
   `frigate`, `zigbee2mqtt`, `n8n`, `ollama`, `openwebui`, `agentbox`, `ham`,
-  `devbox`, `opencode-server`, `opencode-tui`.
+  `devbox`.
 - Optional profiles: `qdrant`, `kafka`, `mongodb`, `evolution`, `whisper`,
   `whisper-gpu`, `crawl4ai-amd64`, `crawl4ai-arm64`, `searxng`, and
   `n8n-uv`.
@@ -89,10 +86,11 @@ root:
 ```shell
 ~/.cache/lintbin/docker-compose-new -f compose.yaml config --quiet
 ~/.cache/lintbin/docker-compose-new -f compose.yaml --profile '*' config --quiet
-~/.cache/lintbin/hadolint dev/devbox/Dockerfile dev/opencode/Dockerfile ai/agentbox/Dockerfile
+~/.cache/lintbin/hadolint dev/devbox/Dockerfile ai/agentbox/Dockerfile
 ~/.cache/lintbin/shellcheck -s bash dev/devbox/env.sh dev/devbox/devbox.sh
 ~/.cache/lintbin/shellcheck ai/agentbox/scripts/smoke.sh
-~/.cache/lintbin/shellcheck -s bash ai/agentbox/env.sh ai/agentbox/agentbox.sh ai/agentbox/opencode.sh ai/agentbox/ham.sh
+~/.cache/lintbin/shellcheck -s bash ai/agentbox/env.sh ai/agentbox/agentbox.sh ai/agentbox/opencode.sh ai/agentbox/agentbox-run.sh ai/agentbox/opencode-run.sh ai/agentbox/ham.sh ai/agentbox/tests/launchers.sh
+bash ai/agentbox/tests/launchers.sh
 git diff --check
 ```
 
