@@ -1,6 +1,6 @@
 services:
     openwebui:
-      image: ghcr.io/open-webui/open-webui:main
+      image: ghcr.io/open-webui/open-webui:latest
       pull_policy: ${pull_policy:-missing}
       restart: ${restart:-always}
 
