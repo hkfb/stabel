@@ -9,3 +9,8 @@ services:
       traefik.enable: "true"
       traefik.http.routers.homeassistant.rule: "Host(`homeassistant`)"
       traefik.http.services.homeassistant.loadbalancer.server.port: "8123"
+      homepage.group: "Home"
+      homepage.name: "Home Assistant"
+      homepage.icon: "home-assistant.png"
+      homepage.href: "http://homeassistant"
+      homepage.description: "Home automation"

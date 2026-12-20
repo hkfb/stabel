@@ -28,6 +28,7 @@ services:
       - /dev/serial/by-id/usb-...-port0:/dev/ttyUSB0
     labels:
       - "traefik.http.routers.homeassistant.rule=Host(`homeassistant.example.com`)"
+      - "homepage.href=https://homeassistant.example.com"
 
   n8n:
     labels:
