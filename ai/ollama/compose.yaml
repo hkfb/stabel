@@ -21,8 +21,6 @@ services:
       pull_policy: ${pull_policy:-missing}
       restart: ${restart:-unless-stopped}
       tty: true
-      ports:
-        - ${OPORT:-11434}:11434
       ulimits:
         memlock: -1
       volumes:
