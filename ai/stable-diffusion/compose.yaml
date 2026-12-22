@@ -13,6 +13,8 @@ services:
       - /models
       - --output-dir
       - /output
+      - --cors-origins
+      - http://stable-diffusion
     volumes:
       - stable_diffusion_models:/models
       - stable_diffusion_output:/output

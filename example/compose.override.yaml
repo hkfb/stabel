@@ -99,6 +99,17 @@ services:
       - "traefik.http.routers.esphome.rule=Host(`esphome.example.com`)"
 
   stable-diffusion:
+    command:
+      - --listen-ip
+      - 0.0.0.0
+      - --listen-port
+      - "1234"
+      - --model-dir
+      - /models
+      - --output-dir
+      - /output
+      - --cors-origins
+      - https://stable-diffusion.example.com
     volumes:
       - /home/user/stable-diffusion/models:/models:rw
     devices:
