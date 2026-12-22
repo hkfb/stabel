@@ -11,7 +11,7 @@ platform/    Traefik, Forgejo, Homepage
 data/        PostgreSQL, Redis, Qdrant, Kafka, MongoDB
 home/        Home Assistant, Wyoming voice services, ESPHome, Frigate, Zigbee2MQTT
 automation/  n8n, Evolution API
-ai/          Ollama, Open WebUI, Whisper, Crawl4AI, SearXNG, agentbox
+ai/          Ollama, Open WebUI, stable-diffusion.cpp, Whisper, Crawl4AI, SearXNG, agentbox
 dev/         devbox
 ```
 
@@ -38,7 +38,7 @@ docker compose --profile whisper-gpu up -d
 
 The default stack includes Traefik, Forgejo, Homepage, PostgreSQL, Redis, Home
 Assistant, Wyoming Whisper/OpenWakeWord, ESPHome, Frigate, Zigbee2MQTT, n8n,
-Ollama, Open WebUI, agentbox, HAM, and devbox.
+Ollama, Open WebUI, stable-diffusion.cpp, agentbox, HAM, and devbox.
 
 Homepage discovers Open WebUI using Docker labels; configure DNS for its Traefik
 hostname and update the example override's link for your domain. Open WebUI uses

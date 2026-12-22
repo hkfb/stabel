@@ -98,6 +98,15 @@ services:
     labels:
       - "traefik.http.routers.esphome.rule=Host(`esphome.example.com`)"
 
+  stable-diffusion:
+    volumes:
+      - /home/user/stable-diffusion/models:/models:rw
+    devices:
+      - /dev/dri:/dev/dri
+    labels:
+      - "traefik.http.routers.stable-diffusion.rule=Host(`stable-diffusion.example.com`)"
+      - "homepage.href=https://stable-diffusion.example.com"
+
   openwebui:
     # Open WebUI defaults WEBUI_SESSION_COOKIE_SECURE and
     # WEBUI_AUTH_COOKIE_SECURE to true. Browsers reject Secure cookies sent over

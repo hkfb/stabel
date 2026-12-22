@@ -65,8 +65,8 @@ to the repository root as `compose.override.yaml` and customize it.
   target and shares the `agentbox_home` volume for harness configuration.
 - Default stack: `traefik`, `forgejo`, `homepage`, `postgres`, `redis`,
   `homeassistant`, `wyoming-whisper`, `wyoming-openwakeword`, `esphome`,
-  `frigate`, `zigbee2mqtt`, `n8n`, `ollama`, `openwebui`, `agentbox`, `ham`,
-  `devbox`.
+  `frigate`, `zigbee2mqtt`, `n8n`, `ollama`, `openwebui`, `stable-diffusion`,
+  `agentbox`, `ham`, `devbox`.
 - Optional profiles: `qdrant`, `kafka`, `mongodb`, `evolution`, `whisper`,
   `whisper-gpu`, `crawl4ai-amd64`, `crawl4ai-arm64`, `searxng`, and
   `n8n-uv`.

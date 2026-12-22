@@ -19,6 +19,7 @@ include:
   - automation/evolution-api/compose.yaml
   - ai/ollama/compose.yaml
   - ai/open-webui/compose.yaml
+  - ai/stable-diffusion/compose.yaml
   - ai/whisper/compose.yaml
   - ai/crawl4ai/compose.yaml
   - ai/searxng/compose.yaml

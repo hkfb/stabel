@@ -1,0 +1,31 @@
+services:
+  stable-diffusion:
+    image: ghcr.io/leejet/stable-diffusion.cpp:master-vulkan
+    init: true
+    restart: unless-stopped
+    entrypoint: ["/sd-server"]
+    command:
+      - --listen-ip
+      - 0.0.0.0
+      - --listen-port
+      - "1234"
+      - --model-dir
+      - /models
+      - --output-dir
+      - /output
+    volumes:
+      - stable_diffusion_models:/models
+      - stable_diffusion_output:/output
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.stable-diffusion.rule: "Host(`stable-diffusion`)"
+      traefik.http.services.stable-diffusion.loadbalancer.server.port: "1234"
+      homepage.group: "AI"
+      homepage.name: "Stable Diffusion"
+      homepage.icon: "stable-diffusion.png"
+      homepage.href: "http://stable-diffusion"
+      homepage.description: "Image generation"
+
+volumes:
+  stable_diffusion_models:
+  stable_diffusion_output:
