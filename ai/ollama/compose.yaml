@@ -1,6 +1,7 @@
 services:
     ollama:
       image: docker.io/ollama/ollama:rocm
+      profiles: ["ai"]
       environment:
         - OLLAMA_DEBUG=${OLLAMA_DEBUG:-}
         - OLLAMA_KEEP_ALIVE=${OLLAMA_KEEP_ALIVE:-}

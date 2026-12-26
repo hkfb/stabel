@@ -1,6 +1,7 @@
 services:
   wyoming-whisper:
     image: rhasspy/wyoming-whisper
+    profiles: ["home"]
     command: --model medium --language no
     restart: unless-stopped
     ports:
@@ -8,6 +9,7 @@ services:
 
   wyoming-openwakeword:
     image: rhasspy/wyoming-openwakeword
+    profiles: ["home"]
     command: --preload-model 'alexa'
     restart: unless-stopped
     ports:

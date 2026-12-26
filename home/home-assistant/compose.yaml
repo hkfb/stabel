@@ -1,8 +1,10 @@
 services:
   homeassistant:
     image: ghcr.io/home-assistant/home-assistant:stable
+    profiles: ["home"]
     restart: unless-stopped
     volumes:
+      - homeassistant_config:/config
       - /etc/localtime:/etc/localtime:ro
     user: root
     labels:
@@ -14,3 +16,6 @@ services:
       homepage.icon: "home-assistant.png"
       homepage.href: "http://homeassistant"
       homepage.description: "Home automation"
+
+volumes:
+  homeassistant_config:

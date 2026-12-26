@@ -1,18 +1,18 @@
 # agentbox
 
 Multi-harness agent image built on the local `stabel/devbox:latest` image.
-Includes OpenCode, Claude Code, Hermes Agent, the AGRO CLI, HyperFrames, and
-local Kokoro TTS through `agent-voice`, with FFmpeg for media processing. HAM
-(Harness Asset Manager) runs as a separate Traefik-routed service from its own
-image target and shares the agent home volume.
+Includes OpenCode, Claude Code, Hermes Agent, the AGRO CLI, HyperFrames, Open
+Terminal, and local Kokoro TTS through `agent-voice`, with FFmpeg for media
+processing. HAM (Harness Asset Manager) and Open Terminal run as separate
+Traefik-routed services and share the agent home volume.
 
 Build `devbox` first, because `agentbox` uses `stabel/devbox:latest` as a
 named `docker-image://` build context:
 
 ```bash
-docker compose build devbox
-docker compose build agentbox ham
-docker compose up -d agentbox ham
+docker compose --profile dev build devbox
+docker compose --profile ai build agentbox ham
+docker compose --profile ai up -d agentbox ham open-terminal
 ```
 
 Run an agent CLI or shell inside the container:
@@ -72,6 +72,7 @@ Build arguments and defaults:
 | `AGRO_VERSION` | `0` | npm major version; AGRO is pre-1.0 |
 | `HYPERFRAMES_VERSION` | `0` | npm major version; HyperFrames is pre-1.0 |
 | `AGENT_VOICE_VERSION` | `0.10.0` | PyPI version; installs Kokoro TTS with the int8 model |
+| `OPEN_TERMINAL_VERSION` | `0.19.4` | PyPI version; installed with `uv tool install` |
 | `HERMES_VERSION` | `1.0.6` | Hermes release tag; installed non-interactively without bundled browser/computer-use |
 | `HAM_VERSION` | `0.7.3` | HAM release version; installer requires full `X.Y.Z` |
 
@@ -83,12 +84,18 @@ docker compose build --build-arg AGRO_VERSION=0.52 agentbox
 
 ## Services and shared state
 
-Both services run as `node`, use `HOME=/home/agentbox`, and mount the named
+The services run as `node`, use `HOME=/home/agentbox`, and mount the named
 `agentbox_home` volume at `/home/agentbox`:
 
 - `agentbox` idles with `sleep infinity` and contains the agent CLIs.
 - `ham` runs `ham serve` on port `8000`; the example override routes it through
   Traefik as `ham.example.com`.
+- `open-terminal` runs the Open Terminal API on port `8000`; the example
+  override routes it through Traefik as `open-terminal.example.com`.
+
+`open-terminal` also shares the workspace mounted at
+`/home/agentbox/workspace` and the read-only service config directories under
+`/home/agentbox/stack-config`. It does not mount the Docker socket by default.
 
 HAM manages files and symlinks in the shared home volume (`~/.claude`,
 `~/.config/opencode`, `~/.hermes`, and its canonical store). The harnesses read
@@ -101,6 +108,32 @@ Hermes keeps mutable data in `/home/agentbox/.hermes` and uses the read-only
 runtime toolchain installed under `/opt/hermes-runtime`. Its browser and
 computer-use tooling are skipped because devbox already provides Chromium and
 Playwright.
+
+## Open Terminal
+
+Open Terminal exposes a command and file API from the agentbox image. Set
+`OPEN_TERMINAL_API_KEY` in `.env` and start the `ai` profile:
+
+```bash
+openssl rand -hex 32
+docker compose --profile ai build agentbox
+docker compose --profile ai up -d agentbox ham open-terminal
+```
+
+Open Terminal starts in `/home/agentbox/workspace`, uses `/home/agentbox` as
+its file-browser root, disables the virtual desktop, and disables Chromium's
+sandbox for container compatibility. It is routed as `http://open-terminal` or
+`https://open-terminal.example.com` with the example override.
+
+The API key grants command and file access. Use TLS before exposing the route.
+Do not add the Docker socket unless terminal users should control the host
+Docker daemon. Because Open Terminal shares `agentbox_home` with the example's
+privileged agentbox service, it can read and modify the same workspace and
+harness credentials even without its own Docker access.
+
+The following directories are mounted read-only for configuration inspection:
+`/home/agentbox/stack-config/homeassistant`, `frigate`, `esphome`, and
+`zigbee2mqtt`. They may include credentials and embedded service databases.
 
 ## Media and TTS
 

@@ -1,0 +1,33 @@
+services:
+  arcane:
+    image: ghcr.io/getarcaneapp/manager:latest
+    pull_policy: ${pull_policy:-missing}
+    restart: unless-stopped
+    stop_grace_period: 15s
+    cgroup: host
+    environment:
+      - ARCANE_ENCRYPTION_KEY=${ARCANE_ENCRYPTION_KEY:-change-me-generate-a-random-32-character-secret}
+      - ARCANE_APP_URL=${ARCANE_APP_URL:-http://arcane}
+      - ARCANE_TRUSTED_PROXIES=${ARCANE_TRUSTED_PROXIES:-}
+      - TZ=${TIMEZONE:-UTC}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - arcane_data:/app/data
+    healthcheck:
+      test: ["CMD", "./arcane", "health", "--timeout", "2s"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 15s
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.arcane.rule: "Host(`arcane`)"
+      traefik.http.services.arcane.loadbalancer.server.port: "3552"
+      homepage.group: "Platform"
+      homepage.name: "Arcane"
+      homepage.icon: "arcane.png"
+      homepage.href: "http://arcane"
+      homepage.description: "Docker and volume inspector"
+
+volumes:
+  arcane_data:

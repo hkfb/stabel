@@ -5,6 +5,7 @@ include:
   - platform/traefik/compose.yaml
   - platform/forgejo/compose.yaml
   - platform/homepage/compose.yaml
+  - platform/arcane/compose.yaml
   - data/postgres/compose.yaml
   - data/redis/compose.yaml
   - data/qdrant/compose.yaml
@@ -25,3 +26,4 @@ include:
   - ai/searxng/compose.yaml
   - ai/agentbox/compose.yaml
   - dev/devbox/compose.yaml
+  - platform/volume-console/compose.yaml

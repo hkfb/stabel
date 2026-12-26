@@ -51,6 +51,7 @@ services:
     n8n:
       <<: *n8n-base
       image: n8nio/n8n:latest
+      profiles: ["automation"]
 
     n8n-uv:
       <<: *n8n-base

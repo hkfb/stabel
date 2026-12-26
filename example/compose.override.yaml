@@ -23,6 +23,7 @@ services:
     ports:
       - 127.0.0.1:8123:8123
     volumes:
+      - ${HOMEASSISTANT_CONFIG_DIR:-/home/user/homeassistant}:/config
       - /home/user/Pictures:/media/photo/:ro
     devices:
       - /dev/serial/by-id/usb-...-port0:/dev/ttyUSB0
@@ -50,9 +51,24 @@ services:
     environment:
       - GH_TOKEN=${GH_TOKEN:-}
 
+  arcane:
+    # Optional: run as a host UID/GID that can access the Docker socket and
+    # project files. Leave unset to use the image default.
+    # environment:
+    #   - PUID=1000
+    #   - PGID=1000
+    labels:
+      - "traefik.http.routers.arcane.rule=Host(`arcane.example.com`)"
+      - "homepage.href=https://arcane.example.com"
+
   agentbox:
     volumes:
       - /home/user/agent_workspace:/home/agentbox/workspace:rw
+      - ${HOMEASSISTANT_CONFIG_DIR:-/home/user/homeassistant}:/home/agentbox/stack-config/homeassistant:ro
+      - ${FRIGATE_CONFIG_DIR:-/home/user/frigate/config}:/home/agentbox/stack-config/frigate:ro
+      # To let agents edit one config directory, replace the corresponding
+      # read-only line above with the same path and target but :rw, for example:
+      # - ${HOMEASSISTANT_CONFIG_DIR:-/home/user/homeassistant}:/home/agentbox/stack-config/homeassistant:rw
     # Optional Intel/AMD 3D acceleration: select the host render node and
     # set the group to its numeric GID (stat -c '%g' /dev/dri/renderD128).
     # devices:
@@ -68,10 +84,19 @@ services:
     labels:
       - "traefik.http.routers.ham.rule=Host(`ham.example.com`)"
 
+  open-terminal:
+    volumes:
+      - /home/user/agent_workspace:/home/agentbox/workspace:rw
+      - ${HOMEASSISTANT_CONFIG_DIR:-/home/user/homeassistant}:/home/agentbox/stack-config/homeassistant:ro
+      - ${FRIGATE_CONFIG_DIR:-/home/user/frigate/config}:/home/agentbox/stack-config/frigate:ro
+    labels:
+      - "traefik.http.routers.open-terminal.rule=Host(`open-terminal.example.com`)"
+      - "homepage.href=https://open-terminal.example.com"
+
   frigate:
     volumes:
-      - /home/user/frigate/config:/config
-      - /home/user/frigate/media:/media/frigate
+      - ${FRIGATE_CONFIG_DIR:-/home/user/frigate/config}:/config
+      - ${FRIGATE_MEDIA_DIR:-/home/user/frigate/media}:/media/frigate
     devices:
       - /dev/apex_0:/dev/apex_0
     labels:
@@ -117,6 +142,12 @@ services:
     labels:
       - "traefik.http.routers.stable-diffusion.rule=Host(`stable-diffusion.example.com`)"
       - "homepage.href=https://stable-diffusion.example.com"
+
+  volume-console:
+    volumes:
+      - ${HOMEASSISTANT_CONFIG_DIR:-/home/user/homeassistant}:/volumes/homeassistant_config:rw
+      - ${FRIGATE_CONFIG_DIR:-/home/user/frigate/config}:/volumes/frigate_config:rw
+      - ${FRIGATE_MEDIA_DIR:-/home/user/frigate/media}:/volumes/frigate_media:rw
 
   openwebui:
     # Open WebUI defaults WEBUI_SESSION_COOKIE_SECURE and

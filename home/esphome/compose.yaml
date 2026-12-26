@@ -1,7 +1,9 @@
 services:
   esphome:
     image: esphome/esphome:latest
+    profiles: ["home"]
     volumes:
+      - esphome_config:/config
       - /etc/localtime:/etc/localtime:ro
     ports:
       - 6052:6052
@@ -12,3 +14,6 @@ services:
       - "traefik.enable=true"
       - "traefik.http.routers.esphome.rule=Host(`esphome`)"
       - "traefik.http.services.esphome.loadbalancer.server.port=6052"
+
+volumes:
+  esphome_config:

@@ -83,6 +83,13 @@ RUN UV_TOOL_DIR=/opt/uv/tools \
  && agent-voice setup --model-id kokoro --variant int8 \
  && rm -rf /tmp/uv-cache
 
+ARG OPEN_TERMINAL_VERSION=0.19.4
+RUN UV_TOOL_DIR=/opt/uv/tools \
+      UV_TOOL_BIN_DIR=/home/node/.local/bin \
+      UV_CACHE_DIR=/tmp/uv-cache \
+      uv tool install --python python3 "open-terminal==${OPEN_TERMINAL_VERSION}" \
+ && rm -rf /tmp/uv-cache
+
 COPY --chmod=0755 scripts/smoke.sh /usr/local/bin/smoke
 
 WORKDIR /home/agentbox/workspace

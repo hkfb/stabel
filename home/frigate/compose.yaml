@@ -1,6 +1,7 @@
 services:
   frigate:
     build: .
+    profiles: ["home"]
     restart: unless-stopped
     privileged: true
     shm_size: 256mb

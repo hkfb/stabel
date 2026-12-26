@@ -1,6 +1,7 @@
 services:
     openwebui:
       image: ghcr.io/open-webui/open-webui:latest
+      profiles: ["ai"]
       pull_policy: ${pull_policy:-missing}
       restart: ${restart:-always}
 

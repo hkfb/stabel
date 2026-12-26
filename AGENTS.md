@@ -29,8 +29,9 @@ component may live in one directory when its services are tightly coupled.
    existing stack uses configurable restart policies).
 3. Add Traefik labels using bare service names.
 4. Add the file to the root `compose.yaml` `include:` list.
-5. Add optional services to the default stack unless they conflict with a
-   default service; use named profiles for alternatives and opt-in extras.
+5. Keep shared infrastructure unprofiled. Add application services to a domain
+   bundle profile (`home`, `ai`, `automation`, `data`, or `dev`), and use a
+   dedicated profile for hardware-specific or mutually exclusive variants.
 6. Add environment-specific devices, host mounts, and domains to
    `example/compose.override.yaml` and variables to `example/env.example`.
 
@@ -55,21 +56,36 @@ to the repository root as `compose.override.yaml` and customize it.
 - Do not add explicit `name:` overrides to named volumes.
 - Services start with empty volumes; old `homelab_compose` and `llm-lab` volumes
   are not referenced.
+- `platform/volume-console/compose.yaml` is unprofiled and mounts every named
+  stack volume read-write under `/volumes/<name>`. Add or remove mounts there
+  whenever the stack's named volumes change.
+- `agentbox` and `open-terminal` receive read-only config mounts only. Do not
+  mount standalone database, media, model, Arcane, or general service-state
+  volumes into agents by default. Secrets in config directories remain visible
+  to agents.
 
 ## Development Images and Profiles
 
-- The devbox image is `stabel/devbox:latest`, built from `dev/devbox`.
+- The devbox image is `stabel/devbox:latest`, built from `dev/devbox` under the
+  `dev` profile. `volume-console` also uses this image, so build it before a
+  fresh default `docker compose up`.
 - The agentbox image is `stabel/agentbox:latest`, built from `ai/agentbox`
-  with `stabel/devbox:latest` as a `docker-image://` build context; build
-  `devbox` first. Its `ham` service uses the `stabel/agentbox-ham:latest` image
-  target and shares the `agentbox_home` volume for harness configuration.
+  under the `ai` profile with `stabel/devbox:latest` as a `docker-image://`
+  build context; build `devbox` first. Its `ham` service uses the
+  `stabel/agentbox-ham:latest` image target, and `open-terminal` runs from the
+  same agentbox image. All three share the `agentbox_home` volume for harness
+  and workspace state.
 - Default stack: `traefik`, `forgejo`, `homepage`, `postgres`, `redis`,
-  `homeassistant`, `wyoming-whisper`, `wyoming-openwakeword`, `esphome`,
-  `frigate`, `zigbee2mqtt`, `n8n`, `ollama`, `openwebui`, `stable-diffusion`,
-  `agentbox`, `ham`, `devbox`.
-- Optional profiles: `qdrant`, `kafka`, `mongodb`, `evolution`, `whisper`,
-  `whisper-gpu`, `crawl4ai-amd64`, `crawl4ai-arm64`, `searxng`, and
-  `n8n-uv`.
+  `arcane`, and `volume-console`.
+- Domain profiles: `home` (Home Assistant, ESPHome, Frigate, Zigbee2MQTT,
+  Wyoming voice), `ai` (Ollama, Open WebUI, stable-diffusion.cpp, agentbox, HAM,
+  Open Terminal, SearXNG), `automation` (n8n, Evolution API), `data` (Qdrant,
+  Kafka, MongoDB), and `dev` (devbox).
+- Variant profiles: `whisper` (CPU), `whisper-gpu` (NVIDIA),
+  `crawl4ai-amd64`, `crawl4ai-arm64`, and `n8n-uv`. These are alternatives and
+  should not be combined with the corresponding bundle or each other.
+- Compatibility aliases: `searxng`, `qdrant`, `kafka`, `mongodb`, and
+  `evolution`.
 - `proxy` and `agent-devbox` are not part of this repository.
 
 ## Git Conventions
@@ -86,6 +102,7 @@ root:
 ```shell
 ~/.cache/lintbin/docker-compose-new -f compose.yaml config --quiet
 ~/.cache/lintbin/docker-compose-new -f compose.yaml --profile '*' config --quiet
+~/.cache/lintbin/docker-compose-new -f compose.yaml -f example/compose.override.yaml config --quiet
 ~/.cache/lintbin/hadolint dev/devbox/Dockerfile ai/agentbox/Dockerfile
 ~/.cache/lintbin/shellcheck -s bash dev/devbox/env.sh dev/devbox/devbox.sh
 ~/.cache/lintbin/shellcheck ai/agentbox/scripts/smoke.sh

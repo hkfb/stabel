@@ -1,6 +1,7 @@
 services:
   stable-diffusion:
     image: ghcr.io/leejet/stable-diffusion.cpp:master-vulkan
+    profiles: ["ai"]
     init: true
     restart: unless-stopped
     entrypoint: ["/sd-server"]

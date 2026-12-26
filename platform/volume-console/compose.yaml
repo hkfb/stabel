@@ -1,0 +1,32 @@
+services:
+  volume-console:
+    image: stabel/devbox:latest
+    pull_policy: never
+    restart: "no"
+    user: root
+    network_mode: none
+    command: ["sleep", "infinity"]
+    volumes:
+      - forgejo_data:/volumes/forgejo_data:rw
+      - homepage_config:/volumes/homepage_config:rw
+      - postgres_data:/volumes/postgres_data:rw
+      - redis_data:/volumes/redis_data:rw
+      - qdrant_data:/volumes/qdrant_data:rw
+      - kafka_data:/volumes/kafka_data:rw
+      - mongodb_data:/volumes/mongodb_data:rw
+      - homeassistant_config:/volumes/homeassistant_config:rw
+      - frigate_config:/volumes/frigate_config:rw
+      - frigate_media:/volumes/frigate_media:rw
+      - esphome_config:/volumes/esphome_config:rw
+      - zigbee2mqtt_data:/volumes/zigbee2mqtt_data:rw
+      - n8n_data:/volumes/n8n_data:rw
+      - evolution_instances:/volumes/evolution_instances:rw
+      - ollama_data:/volumes/ollama_data:rw
+      - openwebui_data:/volumes/openwebui_data:rw
+      - stable_diffusion_models:/volumes/stable_diffusion_models:rw
+      - stable_diffusion_output:/volumes/stable_diffusion_output:rw
+      - whisper_app:/volumes/whisper_app:rw
+      - whisper_cache:/volumes/whisper_cache:rw
+      - searxng_config:/volumes/searxng_config:rw
+      - agentbox_home:/volumes/agentbox_home:rw
+      - arcane_data:/volumes/arcane_data:rw

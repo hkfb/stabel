@@ -2,7 +2,7 @@ services:
   mongodb:
     image: mongo:latest
     hostname: ${mhostname:-mongodb}
-    profiles: ["mongodb"]
+    profiles: ["data", "mongodb"]
     pull_policy: ${pull_policy:-missing}
     restart: ${restart:-always}
     environment:
