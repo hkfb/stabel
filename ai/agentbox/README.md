@@ -121,8 +121,8 @@ docker compose --profile ai up -d agentbox ham open-terminal
 ```
 
 Open Terminal starts in `/home/agentbox/workspace`, uses `/home/agentbox` as
-its file-browser root, disables the virtual desktop, and disables Chromium's
-sandbox for container compatibility. It is routed as `http://open-terminal` or
+its file-browser root, enables the virtual XFCE desktop, and runs Chromium with
+its sandbox enabled. It is routed as `http://open-terminal` or
 `https://open-terminal.example.com` with the example override.
 
 The API key grants command and file access. Use TLS before exposing the route.
@@ -131,9 +131,31 @@ Docker daemon. Because Open Terminal shares `agentbox_home` with the example's
 privileged agentbox service, it can read and modify the same workspace and
 harness credentials even without its own Docker access.
 
-The following directories are mounted read-only for configuration inspection:
-`/home/agentbox/stack-config/homeassistant`, `frigate`, `esphome`, and
-`zigbee2mqtt`. They may include credentials and embedded service databases.
+## Service config access
+
+`agentbox` and `open-terminal` mount selected service data read-only:
+
+| Service | Agent path |
+| --- | --- |
+| Home Assistant | `/home/agentbox/stack-config/homeassistant` |
+| Frigate config | `/home/agentbox/stack-config/frigate` |
+| ESPHome | `/home/agentbox/stack-config/esphome` |
+| Zigbee2MQTT | `/home/agentbox/stack-config/zigbee2mqtt` |
+
+The example override replaces the Home Assistant and Frigate mounts with the
+same host directories used by those services, so agents see the live files.
+ESPHome and Zigbee2MQTT use their named volumes. No standalone database, media,
+model, Arcane, or other service-state volumes are mounted in agents by default.
+
+These directories can contain secrets, including Home Assistant
+`secrets.yaml`, Frigate camera credentials, and Zigbee2MQTT network keys. The
+Home Assistant, Frigate, and Zigbee2MQTT volumes also contain their embedded
+state databases. Read-only mounts are a guardrail, not a hard security boundary,
+especially when the example agentbox configuration is privileged or has Docker
+access. Do not mount credentials into agents you do not trust.
+
+The example override includes a commented opt-in for granting agents
+read-write access to one config directory.
 
 ## Media and TTS
 

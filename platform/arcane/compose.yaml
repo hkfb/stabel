@@ -6,9 +6,6 @@ services:
     stop_grace_period: 15s
     cgroup: host
     environment:
-      - ARCANE_ENCRYPTION_KEY=${ARCANE_ENCRYPTION_KEY:-change-me-generate-a-random-32-character-secret}
-      - ARCANE_APP_URL=${ARCANE_APP_URL:-http://arcane}
-      - ARCANE_TRUSTED_PROXIES=${ARCANE_TRUSTED_PROXIES:-}
       - TZ=${TIMEZONE:-UTC}
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock

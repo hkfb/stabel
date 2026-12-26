@@ -34,7 +34,9 @@ USER root
 # hadolint ignore=DL3008
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
-      blender ffmpeg libatomic1 libegl-mesa0 libgl1-mesa-dri mesa-utils mesa-vulkan-drivers xclip \
+      blender dbus-x11 ffmpeg libatomic1 libegl-mesa0 libgl1-mesa-dri mesa-utils mesa-vulkan-drivers \
+      pulseaudio pulseaudio-utils scrot tigervnc-standalone-server x11-xserver-utils xclip xdotool \
+      xfce4 xfce4-terminal \
  && rm -rf /var/lib/apt/lists/* \
  && install -d -o node -g node /opt/agentbox /opt/hermes-runtime /opt/agent-voice-models
 

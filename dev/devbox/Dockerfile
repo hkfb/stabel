@@ -56,6 +56,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       sqlite3 \
       tmux \
       traceroute \
+      xauth \
       yq \
       zsh \
  && ln -sf "$(command -v fdfind)" /usr/local/bin/fd \

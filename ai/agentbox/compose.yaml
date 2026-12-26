@@ -58,8 +58,8 @@ services:
       HOME: /home/agentbox
       HERMES_HOME: /home/agentbox/.hermes
       OPEN_TERMINAL_API_KEY: ${OPEN_TERMINAL_API_KEY:-change-me}
-      OPEN_TERMINAL_BROWSER_NO_SANDBOX: "true"
-      OPEN_TERMINAL_ENABLE_DESKTOP: "false"
+      OPEN_TERMINAL_BROWSER_NO_SANDBOX: "false"
+      OPEN_TERMINAL_ENABLE_DESKTOP: "true"
       OPEN_TERMINAL_FILE_BROWSER_ROOT: /home/agentbox
     volumes:
       - agentbox_home:/home/agentbox
