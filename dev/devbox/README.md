@@ -11,8 +11,8 @@ Not routed through Traefik — it is not a web service.
 ## Usage
 
 ```shell
-docker compose --profile dev build devbox
-docker compose --profile dev up -d devbox
+docker compose build devbox
+docker compose up devbox -d
 docker compose exec devbox bash
 ```
 

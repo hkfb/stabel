@@ -2,7 +2,7 @@ services:
   searxng:
     image: docker.io/searxng/searxng:latest
     hostname: ${searxnghostname:-searxng}
-    profiles: ["ai", "searxng"]
+    profiles: ["ai"]
     pull_policy: ${pull_policy:-missing}
     restart: ${restart:-always}
     ports:

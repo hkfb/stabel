@@ -2,7 +2,7 @@ services:
   kafka:
     image: apache/kafka:latest
     hostname: ${khostname:-kafka}
-    profiles: ["data", "kafka"]
+    profiles: ["data"]
     pull_policy: ${pull_policy:-missing}
     restart: ${restart:-always}
     ports:

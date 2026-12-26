@@ -84,8 +84,6 @@ to the repository root as `compose.override.yaml` and customize it.
 - Variant profiles: `whisper` (CPU), `whisper-gpu` (NVIDIA),
   `crawl4ai-amd64`, `crawl4ai-arm64`, and `n8n-uv`. These are alternatives and
   should not be combined with the corresponding bundle or each other.
-- Compatibility aliases: `searxng`, `qdrant`, `kafka`, `mongodb`, and
-  `evolution`.
 - `proxy` and `agent-devbox` are not part of this repository.
 
 ## Git Conventions

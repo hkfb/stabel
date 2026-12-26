@@ -2,7 +2,7 @@ services:
   qdrant:
     image: qdrant/qdrant
     hostname: ${qhostname:-qdrant}
-    profiles: ["data", "qdrant"]
+    profiles: ["data"]
     pull_policy: ${pull_policy:-missing}
     restart: ${restart:-always}
     environment:

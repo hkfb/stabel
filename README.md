@@ -24,16 +24,13 @@ The root `compose.yaml` only includes service files; each service keeps its own
 cp example/env.example .env
 cp example/compose.override.yaml .
 # edit .env and compose.override.yaml for your host
-
-# build the shared devbox image used by volume-console
-docker compose --profile dev build devbox
 docker compose up -d
 ```
 
 Start optional services with profiles, for example:
 
 ```shell
-docker compose --profile qdrant --profile searxng up -d
+docker compose --profile data up -d
 docker compose --profile whisper-gpu up -d
 ```
 
@@ -51,9 +48,6 @@ Domain profiles:
 | `automation` | n8n, Evolution API |
 | `data` | Qdrant, Kafka, MongoDB |
 | `dev` | devbox |
-
-The old service-specific profiles still work as aliases where the service is in
-a bundle: `searxng`, `qdrant`, `kafka`, `mongodb`, and `evolution`.
 
 Homepage discovers Open WebUI using Docker labels; configure DNS for its Traefik
 hostname and update the example override's link for your domain. Open WebUI uses
