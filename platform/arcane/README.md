@@ -6,6 +6,16 @@ Docker daemon. Protect its route and credentials accordingly.
 
 ## Setup
 
+Set `ARCANE_ENCRYPTION_KEY` in the root `.env` to a random value of at least 32
+characters:
+
+```shell
+openssl rand -base64 32
+```
+
+Keep the key stable for the lifetime of the `arcane_data` volume; changing it
+can make previously encrypted Arcane data unreadable.
+
 Arcane generates the initial `arcane` admin password on first start:
 
 ```shell
